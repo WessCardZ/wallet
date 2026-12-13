@@ -1,0 +1,163 @@
+/* ==========================================================================
+   TOKENS — cores, espaços, raios, sombras e tipografia.
+   Mude a identidade visual aqui: o resto do CSS só usa estas variáveis.
+   Tema: segue o sistema (claro/escuro) e pode ser forçado com
+   <html data-theme="light|dark"> (veja ThemeContext).
+   ========================================================================== */
+
+:root {
+  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --tx-xs: 0.75rem;
+  --tx-sm: 0.8125rem;
+  --tx-base: 0.9375rem;
+  --tx-md: 1rem;
+  --tx-lg: 1.125rem;
+  --tx-xl: 1.375rem;
+  --tx-saldo: clamp(2.125rem, 1.5rem + 3.2vw, 3.25rem);
+
+  --e1: 4px;
+  --e2: 8px;
+  --e3: 12px;
+  --e4: 16px;
+  --e5: 20px;
+  --e6: 24px;
+  --e8: 32px;
+  --e10: 40px;
+
+  --raio-sm: 8px;
+  --raio: 12px;
+  --raio-lg: 16px;
+  --raio-xl: 24px;
+  --raio-total: 999px;
+
+  --nav-largura: 264px;
+  --abas-altura: 68px;
+  --conteudo-max: 1120px;
+  --toque: 44px; /* alvo mínimo de toque */
+
+  --transicao: 150ms ease;
+}
+
+/* ---------- Tema claro (padrão) ---------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --fundo: #f4f6fb;
+  --superficie: #ffffff;
+  --superficie-2: #f0f3fa;
+  --superficie-3: #e6ebf6;
+  --borda: #e1e6f0;
+  --borda-forte: #c5cde0;
+
+  --texto: #0f1629;
+  --texto-suave: #556078;
+  --texto-fraco: #8590a8;
+
+  --marca: #4f46e5;
+  --marca-solida: #4f46e5;
+  --marca-solida-hover: #4338ca;
+  --marca-sobre: #ffffff;
+  --marca-suave: #ecebfd;
+
+  --positivo: #047857;
+  --positivo-suave: #dcf5ea;
+  --negativo: #be123c;
+  --negativo-suave: #fde5eb;
+  --alerta: #a14a07;
+  --alerta-suave: #fdefd6;
+
+  --hero-1: #3730a3;
+  --hero-2: #5b4ff0;
+  --hero-neg-1: #9f1239;
+  --hero-neg-2: #e11d48;
+
+  --sombra-1: 0 1px 2px rgb(15 22 41 / 0.06), 0 1px 3px rgb(15 22 41 / 0.04);
+  --sombra-2: 0 10px 30px -8px rgb(15 22 41 / 0.18), 0 2px 6px rgb(15 22 41 / 0.06);
+  --sombra-modal: 0 24px 60px -12px rgb(15 22 41 / 0.35);
+  --fundo-modal: rgb(15 22 41 / 0.5);
+  --foco: 0 0 0 3px rgb(79 70 229 / 0.35);
+}
+
+/* ---------- Tema escuro: automático pelo sistema ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --fundo: #0a0f1f;
+    --superficie: #121933;
+    --superficie-2: #19213f;
+    --superficie-3: #232d54;
+    --borda: #262f55;
+    --borda-forte: #3a4580;
+
+    --texto: #eaeefb;
+    --texto-suave: #a5b0cd;
+    --texto-fraco: #737fa5;
+
+    --marca: #9aa0ff;
+    --marca-solida: #5b5fef;
+    --marca-solida-hover: #6e72f3;
+    --marca-sobre: #ffffff;
+    --marca-suave: rgb(154 160 255 / 0.16);
+
+    --positivo: #34d399;
+    --positivo-suave: rgb(52 211 153 / 0.14);
+    --negativo: #fb7185;
+    --negativo-suave: rgb(251 113 133 / 0.14);
+    --alerta: #fbbf24;
+    --alerta-suave: rgb(251 191 36 / 0.14);
+
+    --hero-1: #3a33b5;
+    --hero-2: #5d56f5;
+    --hero-neg-1: #9f1239;
+    --hero-neg-2: #e11d48;
+
+    --sombra-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --sombra-2: 0 10px 30px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+    --sombra-modal: 0 24px 60px -12px rgb(0 0 0 / 0.7);
+    --fundo-modal: rgb(3 6 16 / 0.65);
+    --foco: 0 0 0 3px rgb(154 160 255 / 0.45);
+  }
+}
+
+/* ---------- Tema escuro: escolhido manualmente ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --fundo: #0a0f1f;
+  --superficie: #121933;
+  --superficie-2: #19213f;
+  --superficie-3: #232d54;
+  --borda: #262f55;
+  --borda-forte: #3a4580;
+
+  --texto: #eaeefb;
+  --texto-suave: #a5b0cd;
+  --texto-fraco: #737fa5;
+
+  --marca: #9aa0ff;
+  --marca-solida: #5b5fef;
+  --marca-solida-hover: #6e72f3;
+  --marca-sobre: #ffffff;
+  --marca-suave: rgb(154 160 255 / 0.16);
+
+  --positivo: #34d399;
+  --positivo-suave: rgb(52 211 153 / 0.14);
+  --negativo: #fb7185;
+  --negativo-suave: rgb(251 113 133 / 0.14);
+  --alerta: #fbbf24;
+  --alerta-suave: rgb(251 191 36 / 0.14);
+
+  --hero-1: #3a33b5;
+  --hero-2: #5d56f5;
+  --hero-neg-1: #9f1239;
+  --hero-neg-2: #e11d48;
+
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --sombra-2: 0 10px 30px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+  --sombra-modal: 0 24px 60px -12px rgb(0 0 0 / 0.7);
+  --fundo-modal: rgb(3 6 16 / 0.65);
+  --foco: 0 0 0 3px rgb(154 160 255 / 0.45);
+}

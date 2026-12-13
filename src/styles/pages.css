@@ -1,0 +1,66 @@
+/* ==========================================================================
+   PÁGINAS DE ENTRADA — login, criar conta e primeira configuração.
+   ========================================================================== */
+
+.entrada {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--fundo);
+}
+
+.entrada__marca { display: none; }
+
+.entrada__cartao {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--e5);
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: var(--e8) var(--e5);
+}
+.entrada__cartao--larga { max-width: 560px; }
+.entrada__cartao--centro { text-align: center; align-items: center; }
+
+.entrada__cabecalho { display: grid; gap: var(--e1); }
+.entrada__titulo { font-size: 1.75rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.15; }
+.entrada__troca { text-align: center; color: var(--texto-suave); }
+
+.marca--mobile { margin-bottom: var(--e5); }
+.marca--grande .marca__logo { width: 48px; height: 48px; border-radius: 14px; }
+.marca--grande .marca__nome { font-size: 1.75rem; }
+
+.divisor { display: flex; align-items: center; gap: var(--e3); font-size: var(--tx-sm); color: var(--texto-suave); }
+.divisor::before, .divisor::after { content: ""; flex: 1; height: 1px; background: var(--borda); }
+
+.btn--google { color: #1f2937; background: #fff; border-color: #d4d9e4; }
+.btn--google:hover:not(:disabled) { background: #f6f7fa; }
+.btn--google .spinner { color: #4f46e5; }
+
+@media (min-width: 900px) {
+  .entrada { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .entrada--simples { grid-template-columns: 1fr; }
+
+  .entrada__marca {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--e6);
+    padding: var(--e10);
+    color: #fff;
+    background:
+      radial-gradient(900px 500px at 10% 0%, rgb(255 255 255 / 0.16), transparent 60%),
+      linear-gradient(145deg, #2b2594, #5b4ff0);
+  }
+  .entrada__marca .marca__logo { background: rgb(255 255 255 / 0.18); box-shadow: none; }
+  .entrada__marca h2 { max-width: 16ch; font-size: clamp(2rem, 1rem + 2.4vw, 3rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; }
+  .entrada__marca ul { display: grid; gap: var(--e3); font-size: var(--tx-md); }
+  .entrada__marca li { display: flex; align-items: center; gap: var(--e3); }
+  .entrada__marca li .icone { padding: 3px; width: 24px; height: 24px; background: rgb(255 255 255 / 0.2); border-radius: 50%; }
+
+  .marca--mobile { display: none; }
+  .marca--mobile.marca--visivel { display: flex; }
+  .entrada__cartao { padding: var(--e10); }
+}
