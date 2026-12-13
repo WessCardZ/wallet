@@ -11,9 +11,10 @@ import {
 import {
     doc,
     getDoc,
-    getFirestore,
+    initializeFirestore,
     setDoc
 } from "firebase/firestore";
+import { mesIdDe } from "./lib/datas";
 
 /* =========================
    CONFIG INICIAL
@@ -32,7 +33,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const provider = new GoogleAuthProvider();
-export const db = getFirestore(app);
+
+// `ignoreUndefinedProperties`: um campo opcional vazio (ex.: descrição) não
+// pode derrubar a gravação inteira com "Unsupported field value: undefined".
+export const db = initializeFirestore(app, { ignoreUndefinedProperties: true });
 
 export const signOut = () => firebaseSignOut(auth);
 
@@ -44,80 +48,52 @@ export {
 };
 
 /* =========================
-   HELPERS
-========================= */
-
-const getMesAtualId = (
-    mesIndex = new Date().getMonth(),
-    ano = new Date().getFullYear()
-) => {
-    const mes = String(mesIndex + 1).padStart(2, "0");
-    return `${ano}-${mes}`;
-};
-
-/* =========================
    CONFIGURAÇÃO DO USUÁRIO
+   users/{uid}/config/data
+
+   As funções abaixo LANÇAM o erro (antes engoliam e devolviam null).
+   Motivo: "falha de rede" virava "usuário sem configuração" e o app mandava
+   a pessoa refazer a configuração, sobrescrevendo a que já existia.
 ========================= */
+
+const refConfig = (uid) => doc(db, "users", uid, "config", "data");
 
 export const salvarConfig = async (uid, config) => {
-    try {
-        await setDoc(
-            doc(db, "users", uid, "config", "data"),
-            config
-        );
-        console.log("✅ Configuração salva");
-    } catch (err) {
-        console.error("❌ Erro ao salvar config:", err);
-    }
+    // merge: salvar PJ não apaga mais o salário CLT (e vice-versa).
+    await setDoc(refConfig(uid), config, { merge: true });
 };
 
 export const carregarConfig = async (uid) => {
-    try {
-        const snap = await getDoc(
-            doc(db, "users", uid, "config", "data")
-        );
-        return snap.exists() ? snap.data() : null;
-    } catch (err) {
-        console.error("❌ Erro ao carregar config:", err);
-        return null;
-    }
+    const snap = await getDoc(refConfig(uid));
+    return snap.exists() ? snap.data() : null;
 };
 
 /* =========================
-   WALLET (MENSAL)
+   WALLET (UM DOCUMENTO POR MÊS)
+   wallets/{uid}/meses/{AAAA-MM}
 ========================= */
 
-export const salvarWallet = async (
+const refMes = (uid, mesId) => doc(db, "wallets", uid, "meses", mesId);
+
+export const carregarWalletPorMesId = async (uid, mesId) => {
+    const snap = await getDoc(refMes(uid, mesId));
+    return snap.exists() ? snap.data() : null;
+};
+
+export const salvarWalletPorMesId = async (uid, mesId, wallet) => {
+    await setDoc(refMes(uid, mesId), wallet);
+};
+
+// Assinaturas antigas (mês 0-11 + ano), mantidas por compatibilidade.
+export const salvarWallet = (
     uid,
     wallet,
     mesSelecionado = new Date().getMonth(),
     anoSelecionado = new Date().getFullYear()
-) => {
-    try {
-        const mesId = getMesAtualId(mesSelecionado, anoSelecionado);
-        await setDoc(
-            doc(db, "wallets", uid, "meses", mesId),
-            wallet
-        );
-        console.log(`✅ Wallet salva (${mesId})`);
-    } catch (err) {
-        console.error("❌ Erro ao salvar Wallet:", err);
-    }
-};
+) => salvarWalletPorMesId(uid, mesIdDe(anoSelecionado, mesSelecionado), wallet);
 
-export const carregarWallet = async (
+export const carregarWallet = (
     uid,
     mesSelecionado = new Date().getMonth(),
     anoSelecionado = new Date().getFullYear()
-) => {
-    try {
-        const mesId = getMesAtualId(mesSelecionado, anoSelecionado);
-        const snap = await getDoc(
-            doc(db, "wallets", uid, "meses", mesId)
-        );
-        return snap.exists() ? snap.data() : null;
-    } catch (err) {
-        console.error("❌ Erro ao carregar Wallet:", err);
-        return null;
-    }
-};
+) => carregarWalletPorMesId(uid, mesIdDe(anoSelecionado, mesSelecionado));
